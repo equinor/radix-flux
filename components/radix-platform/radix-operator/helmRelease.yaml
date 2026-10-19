@@ -150,8 +150,7 @@ spec:
             audience: ${kubernetesIssuerUrl}
 
       runtime:
-        architectures: {}
-        defaultArchitecture: {}
+        defaultArchitecture: amd64
         specialNodeTypes: {}
 
         jobSchedulerTemplate:
@@ -219,6 +218,14 @@ spec:
                   image: docker.io/alpine/git:${GIT_CLONE_TAG}
                   imagePullPolicy: IfNotPresent
 
+        pipelineBuilderTemplate:
+          overlay:
+            spec:
+              containers:
+                - name: builder
+                  image: docker.io/alpine/git:${GIT_CLONE_TAG}
+                  imagePullPolicy: IfNotPresent
+
         oauth2ProxyTemplate:
           overlay:
             spec:
@@ -258,6 +265,66 @@ spec:
               containers:
                 - name: session-store
                   image: docker.io/redis:${OAUTH2REDIS_TAG}
+
+        architectures:
+          amd64:
+            pipelineBuilderOverlayPodSpec:
+              nodeAffinity:
+                requiredDuringSchedulingIgnoredDuringExecution:
+                  nodeSelectorTerms:
+                    - matchExpressions:
+                        - key: nodepooltasks
+                          operator: Exists
+                        - key: kubernetes.io/os
+                          operator: In
+                          values:
+                            - linux
+                        - key: kubernetes.io/arch
+                          operator: In
+                          values:
+                            - amd64
+
+          arm64:
+            pipelineBuilderOverlayPodSpec:
+              affinity:
+                nodeAffinity:
+                  requiredDuringSchedulingIgnoredDuringExecution:
+                    nodeSelectorTerms:
+                      - matchExpressions:
+                          - key: nodepooltasks
+                            operator: Exists
+                          - key: kubernetes.io/os
+                            operator: In
+                            values:
+                              - linux
+                          - key: kubernetes.io/arch
+                            operator: In
+                            values:
+                              - arm64
+            # jobPodSpec:
+            #   nodeAffinity:
+            #     requiredDuringSchedulingIgnoredDuringExecution:
+            #       nodeSelectorTerms:
+            #         - matchExpressions:
+            #             - key: "kubernetes.io/arch"
+            #               operator: "In"
+            #               values:
+            #                 - "arm64"
+            #         - matchExpressions:
+            #             - key: "node.kubernetes.io/pipeline"
+            #               operator: "Exists"
+            # componentPodSpec:
+            #   nodeAffinity:
+            #     requiredDuringSchedulingIgnoredDuringExecution:
+            #       nodeSelectorTerms:
+            #         - matchExpressions:
+            #             - key: "kubernetes.io/arch"
+            #               operator: "In"
+            #               values:
+            #                 - "arm64"
+            #         - matchExpressions:
+            #             - key: "node.kubernetes.io/userpool"
+            #               operator: "Exists"
 
     ingress:
       certificate:
