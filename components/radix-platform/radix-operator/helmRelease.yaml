@@ -161,7 +161,7 @@ spec:
                             values:
                               - amd64
 
-        jobSchedulerAuxTemplate:
+        jobAuxTemplate:
           overlay:
             spec:
               affinity:
