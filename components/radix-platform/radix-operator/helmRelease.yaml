@@ -162,8 +162,6 @@ spec:
                   requiredDuringSchedulingIgnoredDuringExecution:
                     nodeSelectorTerms:
                       - matchExpressions:
-                          - key: nodepooltasks
-                            operator: Exists
                           - key: kubernetes.io/os
                             operator: In
                             values:
