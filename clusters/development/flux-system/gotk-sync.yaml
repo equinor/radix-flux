@@ -8,7 +8,7 @@ metadata:
 spec:
   interval: 1m0s
   ref:
-    branch: 822-restrict-tekton-volume-sources
+    branch: 822-tekton-disable-all-remote-resolvers
   secretRef:
     name: flux-system
   url: ssh://git@github.com/equinor/radix-flux
