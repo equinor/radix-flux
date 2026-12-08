@@ -281,6 +281,29 @@ spec:
                 - name: session-store
                   image: docker.io/redis:${OAUTH2REDIS_TAG}
 
+        jobTemplate:
+          overlay:
+            spec:
+              tolerations:
+                - effect: NoSchedule
+                  key: nodepooltasks
+                  operator: Exists
+              affinity:
+                nodeAffinity:
+                  requiredDuringSchedulingIgnoredDuringExecution:
+                    nodeSelectorTerms:
+                      - matchExpressions:
+                          - key: nodepooltasks
+                            operator: Exists
+              containers:
+              - name: workload
+                resources: 
+                  limits:
+                    memory: 500M
+                  requests:
+                    cpu: 100m
+                    memory: 500M
+
         defaultArchitecture: amd64
         architectures:
           amd64:
