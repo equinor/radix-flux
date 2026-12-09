@@ -1,0 +1,13 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: istio-base-chart
+  namespace: flux-system
+spec:
+  interval: 10m
+  url: oci://ghcr.io/istio/release/charts/base
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  ref:
+    tag: ${ISTIO_BASE_VERSION}

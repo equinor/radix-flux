@@ -14,4 +14,5 @@ spec:
     - name: gateway-api
   postBuild:
     substitute:
-      ISTIO_VERSION: 1.30.2 # https://artifacthub.io/packages/helm/istio-official/istiod
+      ISTIO_BASE_VERSION: 1.30.2 # {"$imagepolicy": "flux-system:istio-base-chart:tag"}
+      ISTIO_ISTIOD_VERSION: 1.30.2 # {"$imagepolicy": "flux-system:istio-istiod-chart:tag"}
