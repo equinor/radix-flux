@@ -5,14 +5,10 @@ metadata:
   namespace: istio-system
 spec:
   releaseName: istio-base
-  chart:
-    spec:
-      chart: base
-      version: ${ISTIO_VERSION} # Set by flux patch
-      sourceRef:
-        kind: HelmRepository
-        name: istio
-        namespace: flux-system
+  chartRef:
+    kind: OCIRepository
+    name: istio-base-chart
+    namespace: flux-system
   interval: 5m
   install:
     remediation:

@@ -8,14 +8,10 @@ spec:
   dependsOn:
   - name: istio-base
     namespace: istio-system
-  chart:
-    spec:
-      chart: istiod
-      version: ${ISTIO_VERSION} # Set by flux patch
-      sourceRef:
-        kind: HelmRepository
-        name: istio
-        namespace: flux-system
+  chartRef:
+    kind: OCIRepository
+    name: istiod-chart
+    namespace: flux-system
   interval: 5m
   install:
     remediation:
@@ -47,6 +43,7 @@ spec:
           xForwardedPort:
             enabled: true
     global:
+      hub: docker.io/istio
       logAsJson: true
       networkPolicy:
         enabled: false
