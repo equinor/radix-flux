@@ -20,4 +20,9 @@ spec:
     disabled: true
   pipeline:
     running-in-environment-with-injected-sidecars: false
+    enable-bundles-resolver: false
+    enable-cluster-resolver: false
+    enable-custom-tasks: false
     enable-git-resolver: false
+    enable-hub-resolver: false
+    enable-step-actions: false
