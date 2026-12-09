@@ -4,5 +4,9 @@ resources:
 - namespace.yaml
 - ociRepo-base.yaml
 - ociRepo-istiod.yaml
+- imageRepo-base.yaml
+- imageRepo-istiod.yaml
+- imagePolicy-base.yaml
+- imagePolicy-istiod.yaml
 - helmRelease-base.yaml
 - helmRelease-istiod.yaml
