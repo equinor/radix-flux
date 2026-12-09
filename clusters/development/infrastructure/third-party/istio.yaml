@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 5m
-  path: "./components/third-party/istio"
+  path: "./components/third-party/istio-migrate"
   prune: true
   sourceRef:
     kind: GitRepository
