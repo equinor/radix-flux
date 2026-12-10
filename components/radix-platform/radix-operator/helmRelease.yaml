@@ -430,22 +430,23 @@ spec:
             architecture: amd64
             workloadTemplate:
               spec:
-                nodeAffinity:
-                  requiredDuringSchedulingIgnoredDuringExecution:
-                    nodeSelectorTerms:
-                      - matchExpressions:
-                          - key: radix-nodetype
-                            operator: In
-                            values:
-                              - memory-optimized-2-v1
-                          - key: kubernetes.io/os
-                            operator: In
-                            values:
-                              - linux
-                          - key: kubernetes.io/arch
-                            operator: In
-                            values:
-                              - amd64
+                affinity:
+                  nodeAffinity:
+                    requiredDuringSchedulingIgnoredDuringExecution:
+                      nodeSelectorTerms:
+                        - matchExpressions:
+                            - key: radix-nodetype
+                              operator: In
+                              values:
+                                - memory-optimized-2-v1
+                            - key: kubernetes.io/os
+                              operator: In
+                              values:
+                                - linux
+                            - key: kubernetes.io/arch
+                              operator: In
+                              values:
+                                - amd64
                 tolerations:
                   - effect: NoSchedule
                     key: radix-nodetype
