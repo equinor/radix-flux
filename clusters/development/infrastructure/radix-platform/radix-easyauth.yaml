@@ -40,3 +40,14 @@ spec:
         kind: ImagePolicy
         name: radix-easyauth-chart
         namespace: flux-system
+    - target:
+        kind: HelmRelease
+        name: radix-easyauth
+        namespace: radix-easyauth
+      patch: |-
+        - op: replace
+          path: /spec/values/dex/config/storage/config/ssl/mode
+          value: verify-full
+        - op: add
+          path: /spec/values/dex/config/storage/config/ssl/caFile
+          value: /etc/ssl/certs/ca-certificates.crt
