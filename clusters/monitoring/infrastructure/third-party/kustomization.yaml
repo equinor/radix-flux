@@ -13,4 +13,4 @@ resources:
   - grafana.yaml
   - kube-prometheus-stack.yaml
   - prometheus-blackbox-exporter.yaml
-  - security-mitiation.yaml
+  # - security-mitiation.yaml
