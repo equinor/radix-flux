@@ -284,17 +284,6 @@ spec:
         jobTemplate:
           overlay:
             spec:
-              tolerations:
-                - effect: NoSchedule
-                  key: nodepooltasks
-                  operator: Exists
-              affinity:
-                nodeAffinity:
-                  requiredDuringSchedulingIgnoredDuringExecution:
-                    nodeSelectorTerms:
-                      - matchExpressions:
-                          - key: nodepooltasks
-                            operator: Exists
               containers:
               - name: workload
                 resources: 
