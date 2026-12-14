@@ -22,17 +22,5 @@ spec:
       GRAFANA_DB_HOST: s941-radix-grafana-playground.mysql.database.azure.com
       GRAFANA_DB_USERNAME: radix-id-grafana-admin-playground
       GRAFANA_WI_CLIENT_ID: f8597620-379a-40ac-9f1d-1fed7da71204 # gitleaks:allow
-  patches:
-    - target:
-        kind: HelmRelease
-        name: grafana
-        namespace: monitor
-      patch: |-
-        - op: replace
-          path: /spec/values/env/GF_DATABASE_SSL_MODE
-          value: "true"
-        - op: add
-          path: /spec/values/env/GF_DATABASE_SERVER_CERT_NAME
-          value: "${GRAFANA_DB_HOST}"
   wait: true
   timeout: 2m

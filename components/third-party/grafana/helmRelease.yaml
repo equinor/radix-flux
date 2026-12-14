@@ -116,7 +116,8 @@ spec:
       GF_AUTH_AZUREAD_WORKLOAD_IDENTITY_TOKEN_FILE: "$${AZURE_FEDERATED_TOKEN_FILE}"
 
       GF_DATABASE_CA_CERT_PATH: /etc/ssl/certs/ca-certificates.crt
-      GF_DATABASE_SSL_MODE: "skip-verify"
+      GF_DATABASE_SSL_MODE: "true"
+      GF_DATABASE_SERVER_CERT_NAME: "${GRAFANA_DB_HOST}"
       GF_DATABASE_URL: mysql://${GRAFANA_DB_USERNAME}:$__file{/var/run/secrets/ossrdbms-aad/token}@${GRAFANA_DB_HOST}/grafana?allowCleartextPasswords=1
       GF_SERVER_ROOT_URL: https://grafana.${dnsZone}
       GF_USERS_AUTO_ASSIGN_ORG_ROLE: "Editor" # Viewer|Editor|Admin
