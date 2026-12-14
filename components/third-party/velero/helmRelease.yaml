@@ -42,9 +42,8 @@ spec:
         default: true
         bucket: ${clusterName}
         config:
-          resourceGroup: ${dnsZoneResourceGroup}
           storageAccount: radixvelero${zone}
-          subscriptionId: ${subscriptionId} # Set in configmap
+          storageAccountURI: https://radixvelero${zone}.blob.core.windows.net/
           useAAD: "true"
       volumeSnapshotLocation:
         - name: azure
