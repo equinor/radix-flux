@@ -48,6 +48,3 @@ spec:
         - op: replace
           path: /spec/values/dex/config/storage/config/ssl/mode
           value: verify-full
-        - op: add
-          path: /spec/values/dex/config/storage/config/ssl/caFile
-          value: /etc/ssl/certs/ca-certificates.crt
