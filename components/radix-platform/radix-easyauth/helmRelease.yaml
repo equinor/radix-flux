@@ -53,7 +53,7 @@ spec:
             # identity is a member of the group, and the password is its access token, read from PGPASSFILE
             user: "${EASYAUTH_POSTGRES_USER}"
             ssl:
-              mode: require
+              mode: verify-full
         connectors:
           - type: microsoft
             id: azuread
