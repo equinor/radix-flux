@@ -285,13 +285,25 @@ spec:
           overlay:
             spec:
               containers:
-              - name: workload
-                resources: 
-                  limits:
-                    memory: 500M
-                  requests:
-                    cpu: 100m
-                    memory: 500M
+                - name: workload
+                  resources:
+                    limits:
+                      memory: 500M
+                    requests:
+                      cpu: 100m
+                      memory: 500M
+
+        componentTemplate:
+          overlay:
+            spec:
+              containers:
+                - name: workload
+                  resources:
+                    limits:
+                      memory: 500M
+                    requests:
+                      cpu: 100m
+                      memory: 500M
 
         defaultArchitecture: amd64
         architectures:
