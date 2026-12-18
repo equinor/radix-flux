@@ -32,10 +32,15 @@ spec:
           href: https://console.dev.radix.equinor.com/
           baseUrl: dev.radix.equinor.com
           isDev: true
+          isLifecycled: true
+          inactiveDaysBeforeStop: 7
+          inactiveDaysBeforeDeletion: 28
         Playground:
           href: https://console.playground.radix.equinor.com/
           baseUrl: playground.radix.equinor.com
-          isPlayground: true
+          isLifecycled: true
+          inactiveDaysBeforeStop: 14
+          inactiveDaysBeforeDeletion: 56
         Platform (North Europe):
           href: https://console.radix.equinor.com/
           baseUrl: radix.equinor.com
