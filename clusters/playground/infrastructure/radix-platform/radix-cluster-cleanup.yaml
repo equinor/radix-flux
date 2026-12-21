@@ -25,6 +25,8 @@ spec:
             cleanupEnd: "12:00"
             period: 15m
             command: stop-and-delete-rrs-continuously
+            inactiveDaysBeforeStop: 14
+            inactiveDaysBeforeDeletion: 35
             logLevel: DEBUG
             resources:
               limits:
