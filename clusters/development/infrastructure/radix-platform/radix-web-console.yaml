@@ -20,6 +20,23 @@ spec:
       radixWebConsoleOauth2ClientId: 5687b237-eda3-4ec3-a2a1-023e85a2bd84
   patches:
     - patch: |-
+        apiVersion: helm.toolkit.fluxcd.io/v2
+        kind: HelmRelease
+        metadata:
+          name: radix-web-console
+        spec:
+          values:
+            config:
+              clusters:
+                Development:
+                  isLifecycled: true
+                  inactiveDaysBeforeStop: 7
+                  inactiveDaysBeforeDeletion: 28
+      target:
+        kind: HelmRelease
+        name: radix-web-console
+        namespace: radix-web-console
+    - patch: |-
         apiVersion: image.toolkit.fluxcd.io/v1
         kind: ImagePolicy
         metadata:
