@@ -18,5 +18,5 @@ spec:
         name: radix-flux-config
     substitute:
       viewGroup: 17b94e5c-3174-4efa-9b88-45980b49997b # Entra Group "AZAPPL S940 - Contributor"
-      editGroup: fa475c8f-5202-444a-a3f3-734f02938616 # Entra Group "AZ PIM OMNIA RADIX Cluster Edit - prod"
-      adminGroup: 0e0d22c6-9f03-48a5-89be-be7b060c8a32 # Entra Group "AZ PIM OMNIA RADIX Cluster Admin - prod"
+      editGroup: fa475c8f-5202-444a-a3f3-734f02938616 # Entra Group "AZ PIM RADIX Cluster Edit - prod"
+      adminGroup: 0e0d22c6-9f03-48a5-89be-be7b060c8a32 # Entra Group "AZ PIM RADIX Cluster Admin - prod"
