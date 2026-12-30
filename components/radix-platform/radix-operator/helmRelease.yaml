@@ -241,6 +241,23 @@ spec:
                       cpu: 800m
                       memory: 1G
 
+        # Tekton pod.Template, so fields are set directly under overlay, without "spec"
+        tektonPodTemplate:
+          overlay:
+            affinity:
+              nodeAffinity:
+                requiredDuringSchedulingIgnoredDuringExecution:
+                  nodeSelectorTerms:
+                    - matchExpressions:
+                        - key: kubernetes.io/os
+                          operator: In
+                          values:
+                            - linux
+                        - key: kubernetes.io/arch
+                          operator: In
+                          values:
+                            - amd64
+
         oauth2ProxyTemplate:
           overlay:
             spec:
@@ -358,7 +375,7 @@ spec:
                               values:
                                 - linux
                             - key: kubernetes.io/arch
-                              operator: In
+                              operator: Inp
                               values:
                                 - amd64
                 tolerations:
