@@ -18,3 +18,20 @@ spec:
       radixWebConsoleChartVersion: 4.17.3 # {"$imagepolicy": "flux-system:radix-web-console-chart:tag"}
       targetEnvironment: prod
       radixWebConsoleOauth2ClientId: fc082d3c-f792-4190-99f6-b63c1b270ea9
+  patches:
+    - patch: |-
+        apiVersion: helm.toolkit.fluxcd.io/v2
+        kind: HelmRelease
+        metadata:
+          name: radix-web-console
+        spec:
+          values:
+            config:
+              clusters:
+                Playground:
+                  inactiveDaysBeforeStop: 14
+                  inactiveDaysBeforeDeletion: 35
+      target:
+        kind: HelmRelease
+        name: radix-web-console
+        namespace: radix-web-console

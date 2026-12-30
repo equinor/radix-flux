@@ -35,7 +35,7 @@ spec:
         Playground:
           href: https://console.playground.radix.equinor.com/
           baseUrl: playground.radix.equinor.com
-          isPlayground: true
+          isLifecycled: true
         Platform (North Europe):
           href: https://console.radix.equinor.com/
           baseUrl: radix.equinor.com
